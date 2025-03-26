@@ -1,0 +1,22 @@
+class Solution {
+    public static void main(String args[]) {
+        int [][]array = {
+            {1,2},
+            {3,4},
+            {5,6}
+        };
+        //row wise
+        for(int i = 0; i < array.length ; i++){
+            for(j = 0; j<array[i].length; j++){
+                system.out.print(array[i][j] + " ");
+            }
+        }
+        system.out.println("  ");
+        //column wise
+        for(int i=0;i<array[0].length;i++){
+            for(j=0;j<array[i].lenght;j++){
+                system.out.print(arr[j][i] + " ");
+            }
+        }
+    }
+}
