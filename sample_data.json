@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "name": "Sample Data",
+  "timestamp": "2024-01-15T10:30:00Z",
+  "data": {
+    "temperature": 23.5,
+    "humidity": 65.2,
+    "location": "Server Room A"
+  },
+  "items": [
+    {
+      "id": "item1",
+      "value": 100,
+      "status": "active"
+    },
+    {
+      "id": "item2", 
+      "value": 250,
+      "status": "inactive"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "source": "monitoring_system",
+    "priority": "normal"
+  }
+}
