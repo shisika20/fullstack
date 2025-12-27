@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Console Appender for local debugging -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Syslog Appender - UDP Protocol -->
+    <appender name="SYSLOG_UDP" class="ch.qos.logback.classic.net.SyslogAppender">
+        <syslogHost>localhost</syslogHost>
+        <port>514</port>
+        <facility>USER</facility>
+        <suffixPattern>[%thread] %logger %msg</suffixPattern>
+    </appender>
+
+    <!-- Syslog Appender - TCP Protocol with SSL/TLS -->
+    <appender name="SYSLOG_TCP" class="ch.qos.logback.classic.net.SyslogAppender">
+        <syslogHost>syslog.example.com</syslogHost>
+        <port>6514</port>
+        <facility>LOCAL0</facility>
+        <suffixPattern>%logger{20} - %msg</suffixPattern>
+        <charset>UTF-8</charset>
+    </appender>
+
+    <!-- Syslog Appender using Syslog4j (Alternative approach) -->
+    <appender name="SYSLOG4J" class="com.papertrailapp.logback.Syslog4jAppender">
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>%-5level %logger{35}: %m%n%xEx</pattern>
+        </layout>
+
+        <syslogConfig class="org.productivity.java.syslog4j.impl.net.tcp.TCPNetSyslogConfig">
+            <host>logs.papertrailapp.com</host>
+            <port>12345</port>
+            <ident>my-java-app</ident>
+            <maxMessageLength>128000</maxMessageLength>
+        </syslogConfig>
+    </appender>
+
+    <!-- File Appender as backup -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/application.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/application.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Async Wrapper for better performance -->
+    <appender name="ASYNC_SYSLOG" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="SYSLOG_UDP"/>
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+    </appender>
+
+    <!-- Root Logger Configuration -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <!-- Uncomment to enable syslog forwarding -->
+        <!-- <appender-ref ref="ASYNC_SYSLOG"/> -->
+        <!-- <appender-ref ref="SYSLOG_TCP"/> -->
+        <appender-ref ref="FILE"/>
+    </root>
+
+    <!-- Package-specific logging levels -->
+    <logger name="com.syslog" level="DEBUG"/>
+    <logger name="org.productivity.java.syslog4j" level="WARN"/>
+</configuration>
